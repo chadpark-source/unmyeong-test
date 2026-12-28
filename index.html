@@ -1,35 +1,49 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
   <head>
     <meta charset="utf-8" />
-    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover" />
     <title>운명적 결정</title>
-    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <meta name="description" content="할까 말까 고민될 땐 토끼한테 물어봐! 사주와 타로로 고민에 답해 주는 재미용 앱이에요." />
+    <meta name="theme-color" content="#FFF7F0" />
+    <!-- 공유 미리보기는 전체 주소만 읽는다. 정식 주소가 정해지면 두 줄을 바꾼다 -->
+    <meta property="og:url" content="https://chadpark-source.github.io/unmyeong-test/" />
+    <meta property="og:image" content="https://chadpark-source.github.io/unmyeong-test/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:title" content="운명적 결정" />
+    <meta property="og:description" content="할까 말까 고민될 땐 토끼한테 물어봐!" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="preload" as="image" href="./tokki.webp" />
     <style id="expo-reset">
-      /* These styles make the body full-height */
-      html,
-      body {
-        height: 100%;
-      }
-      /* These styles disable body scrolling if you are using <ScrollView> */
-      body {
-        overflow: hidden;
-      }
-      /* These styles make the root element full-height */
-      #root {
-        display: flex;
-        height: 100%;
-        flex: 1;
-      }
+      html, body { height: 100%; }
+      body { overflow: hidden; margin: 0; background: #FFF7F0; }
+      #root { display: flex; height: 100%; flex: 1; }
+      #boot { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: #FFF7F0; color: #3F3349; font: 700 17px/1.5 -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; text-align: center; z-index: 9; transition: opacity .25s; }
+      #boot img { width: 140px; height: auto; transform-origin: 50% 100%; animation: hop 1.1s ease-in-out infinite; }
+      #boot a { color: #C73F67; }
+      @keyframes hop { 0%, 60%, 100% { transform: none; } 12% { transform: scale(1.06, .92); } 34% { transform: translateY(-16px) scale(.97, 1.04); } 52% { transform: scale(1.04, .95); } }
+      @media (prefers-reduced-motion: reduce) { #boot img { animation: none; } }
     </style>
   <link rel="icon" href="/unmyeong-test/favicon.ico"/></head>
-
   <body>
-    <!-- Use static rendering with Expo Router to support running without JavaScript. -->
-    <noscript> You need to enable JavaScript to run this app. </noscript>
-    <!-- The root element for your Expo app. -->
+    <noscript>이 앱은 자바스크립트를 켜야 열려요. 브라우저 설정에서 켜고 다시 들어와 주세요.</noscript>
     <div id="root"></div>
-  <script src="/unmyeong-test/_expo/static/js/web/index-af6910913bce8357158248519dd3f59c.js" defer></script>
+    <div id="boot" role="status">
+      <img src="./tokki.webp" alt="" width="140" height="184" />
+      <div id="boot-text">토끼 부르는 중…</div>
+    </div>
+    <script>
+      // 앱이 첫 화면을 그리면 src/boot.web.ts 가 이 화면을 치운다. 오래 걸리면 다시 열기를 보여 준다.
+      setTimeout(function () {
+        var t = document.getElementById('boot-text');
+        if (t) t.innerHTML = '인터넷이 좀 느린가 봐.<br /><a href="">다시 열어 보기</a>';
+      }, 20000);
+    </script>
+  <script src="/unmyeong-test/_expo/static/js/web/index-dbea0fdddeaac2291658d37c153f47f0.js" defer></script>
 </body>
 </html>
